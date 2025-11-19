@@ -1,4 +1,7 @@
 <?php
+require_once 'session_setup.php';
+redirectIfNotLoggedIn();
+
 // Start session and check if user is logged in as entrepreneur
 session_start();
 if (!isset($_SESSION['user_role']) || $_SESSION['user_role'] !== 'entrepreneur') {
@@ -130,7 +133,7 @@ $activityResult = $activityQuery->get_result();
     <!-- Dashboard Header -->
     <div class="dashboard-header">
         <h1 class="dashboard-title">Entrepreneur Dashboard</h1>
-        <p>Welcome back, <?php echo htmlspecialchars($_SESSION['user_name']); ?>! Manage your startup <?php echo htmlspecialchars($_SESSION['startup_name']); ?> and track investor interest.</p>
+        <p>Welcome back, <?php echo htmlspecialchars($_SESSION['username']); ?>! Manage your startup <?php echo htmlspecialchars($_SESSION['startup_name']); ?> and track investor interest.</p>
     </div>
 
     <!-- Statistics -->
